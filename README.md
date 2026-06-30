@@ -1,4 +1,4 @@
-# Live Lecture / Meeting Assistant
+# ReZone:Live Lecture / Meeting Assistant
 
 Real-time RAG assistant with workspace management, streaming ASR, incremental vector indexing, and local LLM Q&A — all in a Textual TUI.
 
