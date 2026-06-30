@@ -1,4 +1,4 @@
-# ReZone:Live Lecture / Meeting Assistant
+# ReZone : Live Lecture / Meeting Assistant
 
 Real-time RAG assistant with workspace management, streaming ASR, incremental vector indexing, and local LLM Q&A — all in a Textual TUI.
 
@@ -134,9 +134,3 @@ py -m pytest tests/test_workspace.py -v
 # Single test
 py -m pytest tests/test_commands.py::test_parse_new -v
 ```
-
-## Design
-
-Full design spec at `docs/superpowers/specs/2026-06-15-lecture-assistant-design.md`.
-
-Implementation plan at `docs/superpowers/plans/2026-06-15-lecture-assistant-plan.md`.
