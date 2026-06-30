@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+
+# Runtime data
+models/
+workspaces/
+exports/
+
+# Large binaries
+*.mp4
+*.zip
+*.gguf
