@@ -1,0 +1,85 @@
+/* Design tokens. Colours use light-dark(), driven by `color-scheme`:
+   follows the OS by default, and html[data-theme] (set by the toggle) overrides it. */
+:root {
+  color-scheme: light dark;
+
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui,
+    'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', Inter, Roboto, 'Helvetica Neue', sans-serif;
+
+  --bg-base: light-dark(#eceff6, #050609);
+  --orb-a: light-dark(rgba(110, 160, 255, 0.55), rgba(40, 80, 200, 0.4));
+  --orb-b: light-dark(rgba(255, 150, 200, 0.4), rgba(110, 50, 170, 0.34));
+  --orb-c: light-dark(rgba(120, 220, 200, 0.4), rgba(20, 110, 120, 0.3));
+
+  --glass-bg: light-dark(rgba(255, 255, 255, 0.58), rgba(30, 31, 38, 0.52));
+  --glass-strong: light-dark(rgba(255, 255, 255, 0.84), rgba(44, 45, 54, 0.8));
+  --glass-blur: blur(30px) saturate(180%);
+  --hairline: light-dark(rgba(60, 60, 67, 0.16), rgba(255, 255, 255, 0.13));
+  --highlight: light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.08));
+
+  --text: light-dark(#1c1c1e, #f5f5f7);
+  --text-2: light-dark(rgba(60, 60, 67, 0.68), rgba(235, 235, 245, 0.62));
+  --text-3: light-dark(rgba(60, 60, 67, 0.42), rgba(235, 235, 245, 0.36));
+  --fill: light-dark(rgba(120, 120, 128, 0.12), rgba(120, 120, 128, 0.24));
+  --fill-hover: light-dark(rgba(120, 120, 128, 0.2), rgba(120, 120, 128, 0.34));
+  --field: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.07));
+
+  --accent: light-dark(#007aff, #0a84ff);
+  --accent-fill: light-dark(rgba(0, 122, 255, 0.12), rgba(10, 132, 255, 0.22));
+  --danger: light-dark(#ff3b30, #ff453a);
+  --danger-fill: light-dark(rgba(255, 59, 48, 0.12), rgba(255, 69, 58, 0.2));
+  --danger-text: light-dark(#b3261e, #ff9a92);
+  --success: light-dark(#34c759, #30d158);
+  --success-fill: light-dark(rgba(52, 199, 89, 0.14), rgba(48, 209, 88, 0.18));
+  --success-text: light-dark(#1b7a38, #7be495);
+  --warn: light-dark(#ff9500, #ff9f0a);
+  --warn-fill: light-dark(rgba(255, 149, 0, 0.14), rgba(255, 159, 10, 0.18));
+  --warn-text: light-dark(#8a4b00, #ffcf8a);
+
+  --bubble-assistant: light-dark(rgba(255, 255, 255, 0.78), rgba(120, 120, 128, 0.26));
+  --seg-on: light-dark(#ffffff, rgba(120, 120, 128, 0.5));
+
+  --shadow-sm: 0 1px 2px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4)),
+    0 4px 14px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.3));
+  --shadow-md: 0 2px 6px light-dark(rgba(20, 30, 60, 0.05), rgba(0, 0, 0, 0.35)),
+    0 14px 40px light-dark(rgba(20, 30, 60, 0.1), rgba(0, 0, 0, 0.5));
+  --shadow-lg: 0 6px 16px light-dark(rgba(20, 30, 60, 0.08), rgba(0, 0, 0, 0.45)),
+    0 30px 70px light-dark(rgba(20, 30, 60, 0.18), rgba(0, 0, 0, 0.6));
+
+  /* Spring-like easing sampled from a damped oscillator (zeta 0.82, slight overshoot). */
+  --spring: linear(0, 0.0842, 0.2603, 0.4528, 0.6241, 0.76, 0.8591, 0.9262, 0.9685, 0.9929, 1.0053,
+    1.0102, 1.011, 1.0098, 1.0077, 1.0056, 1.0038, 1.0024, 1.0014, 1.0007, 1.0003, 1);
+  --spring-bouncy: linear(0, 0.1058, 0.3328, 0.5804, 0.7916, 0.943, 1.034, 1.0755, 1.083, 1.0711,
+    1.0512, 1.0309, 1.0143, 1.0027, 0.9961, 0.9934, 0.9932, 0.9944, 0.9961, 0.9977, 0.9991, 1);
+  --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  --side-w: 296px;
+  --side-r: 348px;
+  --gap: 12px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: cubic-bezier(0.2, 0.9, 0.3, 1);
+    --spring-bouncy: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

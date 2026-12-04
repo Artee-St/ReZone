@@ -16,7 +16,22 @@ def main() -> None:
         "--workspace", "-w", type=str, default=None,
         help="Workspace name to ingest files into (creates one if not found)",
     )
+    parser.add_argument(
+        "--web", action="store_true",
+        help="Run the web server (http://127.0.0.1:<port>) instead of the TUI",
+    )
+    parser.add_argument(
+        "--port", type=int, default=8765,
+        help="Port for --web (default: 8765)",
+    )
     args = parser.parse_args()
+
+    if args.web:
+        if args.files or args.workspace:
+            parser.error("--files and --workspace are TUI options; use the upload in the web UI")
+        from assistant.server import main as serve
+        serve(port=args.port)
+        return
 
     from assistant.tui import LectureAssistantApp
 
