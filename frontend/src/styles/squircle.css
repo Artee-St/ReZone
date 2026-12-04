@@ -1,0 +1,66 @@
+/* Squircle support. See src/squircle/Squircle.tsx for the approach.
+
+   Native (html[data-squircle=native]): border-radius + corner-shape. Border and
+   shadow are ordinary CSS and follow the shape.
+   Fallback: the surface is clipped with an SVG path set from JS; the shadow and
+   the hairline border live in sibling layers because clip-path would cut them. */
+
+@supports (corner-shape: squircle) {
+  .sq {
+    corner-shape: squircle;
+  }
+}
+
+.sq-surface {
+  border-radius: var(--sq-r);
+}
+
+html[data-squircle='native'] .sq-surface {
+  corner-shape: squircle;
+}
+
+/* Native framed surface: real border and shadow. */
+html[data-squircle='native'] .sq-framed {
+  border: 1px solid var(--hairline);
+  box-shadow:
+    inset 0 1px 0 var(--highlight),
+    var(--shadow-md);
+}
+
+/* Fallback framed surface: wrapper with shadow, surface, stroke layers. */
+.sq-outer {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sq-outer > .sq-surface {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  box-shadow: inset 0 1px 0 var(--highlight);
+}
+
+.sq-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--sq-r);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+.sq-stroke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sq-stroke path {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-width: 1;
+}

@@ -1,0 +1,613 @@
+/* Model status: header chip, popover and bottom sheet, provider rows,
+   composer notice and the API settings dialog. */
+
+.status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.status-dot[data-tone='ok'] {
+  background: var(--success);
+}
+
+.status-dot[data-tone='warn'] {
+  background: var(--warn);
+}
+
+.status-dot[data-tone='bad'] {
+  background: var(--danger);
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.btn-compact {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 11px;
+  font-size: 13px;
+}
+
+.btn-quiet-danger {
+  background: transparent;
+  color: var(--danger-text);
+}
+
+.btn-quiet-danger:hover:not(:disabled) {
+  background: var(--danger-fill);
+}
+
+/* Header chip */
+.chip-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 32px;
+  gap: 7px;
+  padding: 0 10px 0 11px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--spring),
+    background-color 0.2s var(--ease);
+}
+
+.chip:active {
+  transform: scale(0.95);
+}
+
+.chip svg {
+  flex: none;
+}
+
+.chip[data-tone='ok'] {
+  background: var(--success-fill);
+  color: var(--success-text);
+}
+
+.chip[data-tone='warn'] {
+  background: var(--warn-fill);
+  color: var(--warn-text);
+}
+
+.chip[data-tone='bad'] {
+  background: var(--danger-fill);
+  color: var(--danger-text);
+}
+
+/* Not usable: stronger outline so it reads as a warning, not just a colour. */
+.chip[data-alert='true'] {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.chip-text {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.chip-name {
+  flex: none;
+}
+
+.chip-status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.refresh-btn {
+  flex: none;
+  color: var(--text-2);
+  background: transparent;
+}
+
+.refresh-btn:hover:not([aria-disabled='true']) {
+  color: var(--text);
+  background: var(--fill-hover);
+}
+
+.refresh-btn[aria-busy='true'] {
+  color: var(--accent);
+}
+
+/* Popover (desktop) and bottom sheet (under 520px) */
+.pop-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: transparent;
+}
+
+.model-pop-layer {
+  position: fixed;
+  z-index: 60;
+}
+
+.model-pop {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: var(--pop-max, 80dvh);
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  animation: rise 0.45s var(--spring) both;
+  transform-origin: top right;
+}
+
+.model-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 10px;
+}
+
+.model-pop-heading h2 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+.model-pop-heading p {
+  color: var(--text-2);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.model-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.model-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+
+.model-row[data-active='true'] {
+  background: var(--accent-fill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.model-row-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.model-row-name {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.model-row-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.model-row[data-tone='ok'] .model-row-state {
+  color: var(--success-text);
+}
+
+.model-row[data-tone='warn'] .model-row-state {
+  color: var(--warn-text);
+}
+
+.model-row[data-tone='bad'] .model-row-state {
+  color: var(--danger-text);
+}
+
+.model-row-detail {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.model-row-checked {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.model-row-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 30px;
+}
+
+.model-row-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.model-row-badge[data-usable='false'] {
+  color: var(--danger-text);
+}
+
+.model-empty {
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--danger-fill);
+}
+
+.model-empty .model-row-name {
+  color: var(--danger-text);
+}
+
+.model-config {
+  margin-top: 4px;
+  min-height: 40px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.model-config:hover:not(:disabled) {
+  background: var(--accent-fill);
+}
+
+/* Composer notice: why a question cannot be sent */
+.composer-block-slot {
+  max-width: 760px;
+  margin: 0 auto 8px;
+}
+
+.composer-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  background: var(--warn-fill);
+  color: var(--warn-text);
+  font-size: 13.5px;
+}
+
+.composer-block[data-tone='bad'] {
+  background: var(--danger-fill);
+  color: var(--danger-text);
+}
+
+.composer-block-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.composer-block-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+}
+
+.composer-block-title span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.composer-block-detail {
+  margin-top: 1px;
+  color: inherit;
+  font-size: 13px;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.composer-block-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.composer-block .btn {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+}
+
+.composer-block .btn:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+/* API settings dialog */
+.dialog-api {
+  width: min(460px, calc(100vw - 32px));
+  max-width: none;
+}
+
+.dialog-api .dialog-card {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.api-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.api-form h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dialog-card .api-intro {
+  margin-top: -8px;
+  font-size: 13.5px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-size: 14px;
+  transition: box-shadow 0.2s var(--ease);
+}
+
+.field-input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.field-input::placeholder {
+  color: var(--text-3);
+}
+
+.field-input[readonly] {
+  opacity: 0.7;
+}
+
+.field[data-invalid='true'] .field-input {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+.field-secret {
+  position: relative;
+}
+
+.field-secret .field-input {
+  padding-right: 44px;
+}
+
+.field-secret .btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+
+.dialog-card .field-help {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.dialog-card .field-error {
+  color: var(--danger-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.api-status {
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+
+.api-status[data-tone='ok'] {
+  background: var(--success-fill);
+}
+
+.api-status[data-tone='warn'] {
+  background: var(--warn-fill);
+}
+
+.api-status[data-tone='bad'] {
+  background: var(--danger-fill);
+}
+
+.dialog-card .api-status-caption {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.dialog-card .api-status-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.dialog-card .api-status-saved {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.dialog-card .api-status-detail {
+  margin-top: 2px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.dialog-card .api-status-meta {
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.api-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.api-actions .btn {
+  min-height: 42px;
+  border-radius: 16px;
+}
+
+.api-remove {
+  margin-right: auto;
+}
+
+/* Bottom sheet under 520px */
+@media (max-width: 520px) {
+  .model-pop-layer {
+    inset: auto 0 0 0;
+    z-index: 60;
+    width: auto;
+    padding: 0 8px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .pop-scrim {
+    background: light-dark(rgba(20, 24, 40, 0.32), rgba(0, 0, 0, 0.55));
+  }
+
+  .model-pop {
+    max-height: min(82dvh, 640px);
+    padding: 16px 14px 14px;
+    transform-origin: bottom center;
+    animation: sheet-up 0.5s var(--spring) both;
+  }
+
+  .composer-block {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .composer-block-actions {
+    justify-content: flex-start;
+  }
+
+  .dialog-api {
+    margin-bottom: 8px;
+  }
+
+  .api-actions .btn {
+    flex: 1;
+  }
+
+  .api-remove {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+
+  .chip-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .chip {
+    padding: 0 8px 0 10px;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* The chip text may shorten on narrow headers. Status stays in the popover and as hidden text. */
+@media (max-width: 800px) and (min-width: 521px) {
+  .chip-text {
+    max-width: 150px;
+  }
+}
+
+/* Very narrow: keep dot, name and the re-check button on one header row. */
+@media (max-width: 420px) {
+  .chip > svg:last-child {
+    display: none;
+  }
+
+  .chip {
+    gap: 6px;
+    padding: 0 9px;
+  }
+
+  .chip-name {
+    max-width: 78px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    gap: 2px;
+  }
+}
